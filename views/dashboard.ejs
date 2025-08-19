@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Dashboard</title>
+    <style>
+       
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { display: flex; height: 100vh;  }
+        .sidebar { width: 250px; background: black; color: white; display: flex; flex-direction: column; padding: 20px; }
+        .sidebar h2 { text-align: center; margin-bottom: 20px; }
+        .nav-links { list-style: none; padding: 0; }
+        .nav-links li { padding: 15px; cursor: pointer; }
+        .nav-links li:hover, .nav-links .active { background: #34495E; }
+        .main-content { flex-grow: 1; padding: 20px; }
+    
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Adjusts for responsiveness */
+    gap: 20px;
+    max-height: 470px; /* Increased height for better scrolling */
+    overflow-y: auto; /* Enables vertical scrolling */
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Product Cards */
+.product-container .product-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    background-color: #f9f9f9;
+    text-align: center;
+    transition: transform 0.2s ease-in-out;
+}
+
+.product-container .product-card:hover {
+    transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .product-container {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        max-height: 500px; /* Adjusted height for tablets */
+    }
+}
+
+@media (max-width: 480px) {
+    .product-container {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        max-height: 400px; /* Adjusted height for mobile screens */
+    }
+}
+
+
+        .product-card { padding: 15px; background: #ECF0F1; border-radius: 10px; text-align: center; box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1); }
+        .product-card h2 { font-size: 18px; margin-bottom: 10px; }
+        .product-card p { font-size: 14px; color: #333; }
+        .product-card button { margin-top: 10px; padding: 5px 10px; border: none; cursor: pointer; }
+        .edit-btn { background: #27AE60; color: white; margin-right: 5px; }
+        .delete-btn { background: #E74C3C; color: white; }
+        .add-product-card { font-size: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 20px; box-shadow: 0 0 10px rgba(0,0,0,0.3); }
+        .modal input { display: block; margin-bottom: 10px; padding: 5px; width: 100%; }
+        /* Basic Styling */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.profile-heading {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+/* Dashboard Card */
+.dashboard-card {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.dashboard-card h2 {
+  font-size: 1.8rem;
+  color: #333;
+}
+
+.dashboard-card p {
+  font-size: 1rem;
+  color: #555;
+}
+
+.dashboard-card a.edit-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  margin-top: 20px;
+}
+
+.dashboard-card a.edit-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .profile-heading {
+    font-size: 1.5rem;
+  }
+
+  .dashboard-card {
+    padding: 15px;
+    max-width: 90%;
+  }
+
+  .dashboard-card h2 {
+    font-size: 1.6rem;
+  }
+
+  .dashboard-card p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-heading {
+    font-size: 1.2rem;
+  }
+
+  .dashboard-card {
+    padding: 10px;
+    max-width: 95%;
+  }
+
+  .dashboard-card h2 {
+    font-size: 1.4rem;
+  }
+
+  .dashboard-card p {
+    font-size: 0.85rem;
+  }
+
+  .dashboard-card a.edit-btn {
+    padding: 8px 16px;
+  }
+}
+
+
+
+
+.profile-form-container {
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.profile-form-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: #333;
+}
+
+.profile-form-container label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+.profile-form-container input,
+.profile-form-container select,
+.profile-form-container textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: 0.3s ease-in-out;
+}
+
+.profile-form-container input:focus,
+.profile-form-container select:focus,
+.profile-form-container textarea:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+.profile-form-container button {
+    width: 100%;
+    padding: 10px;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+
+.profile-form-container button:hover {
+    background: #0056b3;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .profile-form-container {
+        max-width: 90%;
+    }
+}
+
+#profile {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+    }
+
+    .profile-card {
+        background: white;
+        width: 350px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        text-align: center;
+        padding: 20px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .profile-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .profile-image {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 15px;
+        border: 3px solid #007bff;
+    }
+
+    .profile-content h2 {
+        font-size: 22px;
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    .profile-content p {
+        font-size: 16px;
+        color: #555;
+        margin-bottom: 8px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .profile-card {
+            width: 90%;
+        }
+    }
+
+      /* Profile Section */
+      .profile-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        padding: 50px 20px;
+    }
+
+    .profile-card {
+        background: white;
+        width: 100%;
+        max-width: 400px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        text-align: center;
+        padding: 20px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .profile-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .profile-image {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 15px;
+        border: 3px solid #007bff;
+    }
+
+    .profile-content p {
+        font-size: 16px;
+        color: #555;
+        margin-bottom: 8px;
+    }
+
+    .edit-btn {
+        background: black;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .edit-btn:hover {
+        background: #0056b3;
+    }
+
+    /* Edit Form */
+    .edit-form {
+        display: none;
+        margin-top: 15px;
+        text-align: left;
+    }
+
+    .edit-form form {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .edit-form label {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: #555;
+    }
+
+    .edit-form input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 14px;
+        transition: 0.3s ease-in-out;
+    }
+
+    .edit-form input:focus {
+        border-color: #007bff;
+        outline: none;
+    }
+
+    .edit-form button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        background: black;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .edit-form button:hover {
+        background: #0056b3;
+    }
+
+    .cancel-btn {
+        background: #dc3545 !important;
+    }
+
+    .cancel-btn:hover {
+        background: #c82333 !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 500px) {
+        .profile-card {
+            width: 90%;
+        }
+    }
+    .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin-bottom: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        padding: 8px 12px;
+        text-align: left;
+        border: 1px solid #ddd;
+    }
+
+    th {
+        background-color: #f2f2f2;
+    }
+
+    @media (max-width: 768px) {
+        th, td {
+            font-size: 14px;
+        }
+    }
+
+    /* Make table headers sticky on scroll */
+    thead {
+        position: sticky;
+        top: 0;
+        background-color: #fff;
+    }
+
+/* Review Section Styling */
+.review-card {
+    width: 100%;
+    max-width: 350px;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+}
+
+.review-card:hover {
+    transform: scale(1.05);
+}
+
+.card-body {
+    padding: 15px;
+    text-align: center;
+}
+
+.card-title {
+    font-weight: bold;
+    color: #333;
+}
+
+.card-subtitle {
+    font-size: 14px;
+    color: #666;
+}
+
+.card-text {
+    font-size: 16px;
+    color: #444;
+}
+.review-container {
+            max-height: 400px; /* Adjust height as needed */
+            overflow-y: auto; /* Enables vertical scrolling */
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+    
+        .review-card {
+            width: 100%;
+            max-width: 350px; /* Prevents oversized cards */
+            margin: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+    
+        /* Ensure responsiveness */
+        @media (max-width: 768px) {
+            .review-container {
+                max-height: 300px; /* Adjust for smaller screens */
+            }
+        }
+
+
+    </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Farmer Panel</h2>
+    <ul class="nav-links">
+        <li class="active" onclick="showSection('home')">Home</li>
+        <li onclick="showSection('profile')">Profile</li>
+        <li onclick="showSection('production')">Production</li>
+        <li onclick="showSection('review')">Review</li>
+        <li onclick="showSection('settings')">Settings</li>
+
+    </ul>
+</div>
+<div class="main-content">
+    <!-- Home Section -->
+    <div id="home" class="section">
+        <h1>Product List</h1>
+        <div class="product-container" id="product-container"></div>
+    </div>
+
+    <!-- Profile Section -->
+    <section id="profile" class="section" style="display:none;">
+        <div class="profile-container">
+            <div class="profile-card">
+                <h1>MY PROFILE</h1>
+                <div class="profile-content" id="profileDetails">
+                    <% if (farmer.image) { %>
+                        <img src="/uploads/<%= farmer.image %>" width="100" alt="Profile Image">
+                    <% } else { %>
+                        No Image
+                    <% } %>
+                    <p><strong>Username:</strong> <span id="displayUsername"> <%= farmer.username %></span></p>
+                    <p><strong>Email:</strong> <span id="displayEmail"> <%= farmer.email %></span></p>
+
+                    <button class="edit-btn" id="editProfileBtn">Edit</button>
+                </div>
+
+                <!-- Hidden Edit Form -->
+                <div class="edit-form" id="editProfileForm">
+                    <form action="/editfarmer" method="POST" enctype="multipart/form-data">
+                        <label for="editUsername">User Name</label>
+                        <input type="text" id="editUsername" name="username" required>
+                        <label for="editEmail">Email</label>
+                        <input type="email" id="editEmail" name="email" required>
+                        <label for="editPassword">Password</label>
+                        <input type="password" id="editPassword" name="password" required>
+                        <label for="editImage">Profile Image</label>
+                        <input type="file" id="editImage" name="image" accept="image/*">
+                        <button type="submit">Save Changes</button>
+                        <button type="button" class="cancel-btn" id="cancelEdit">Cancel</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Production Section -->
+    <div id="production" class="section" style="display:none;">
+        <h1>Production Section</h1>
+    
+        <!-- Scrollable Order Table -->
+        <div style="max-height: 300px; overflow-y: auto; border: 1px solid #ccc;">
+            <table border="1" style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Product Name</th>
+                        <th>Quantity</th>
+                        <th>Customer Name</th>
+                        <th>Address</th>
+                        <th>Payment Method</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% orders.forEach(order => { %>
+                        <tr>
+                            <td><%= order.id %></td>
+                            <td><%= order.product_name %></td>
+                            <td><%= order.quantity %></td>
+                            <td><%= order.customer_name %></td>
+                            <td><%= order.address %></td>
+                            <td><%= order.payment_method %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+   
+    
+    <section id="review" class="section">
+        <h2 class="text-center">Customer Reviews</h2>
+        <div class="review-container">
+            <% if (reviews.length > 0) { %>
+                <div class="row">
+                    <% reviews.forEach(review => { %>
+                        <div class="col-lg-4 col-md-6 col-sm-12 d-flex justify-content-center">
+                            <div class="card review-card">
+                                <div class="card-body">
+                                    <h5 class="card-title"><%= review.username %></h5>
+                                    <h6 class="card-subtitle text-muted"><%= review.email %></h6>
+                                    <p class="card-text mt-2"><%= review.review %></p>
+                                </div>
+                            </div>
+                        </div>
+                    <% }) %>
+                </div>
+            <% } else { %>
+                <div class="col-12 text-center">
+                    <p>No reviews yet.</p>
+                </div>
+            <% } %>
+        </div>
+    </section>
+    
+   
+    
+
+
+
+
+
+    <!-- Settings Section -->
+    <div id="settings" class="section" style="display:none;">
+        <h1>Settings Section</h1>
+        <p>Settings options will be displayed here.</p>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const editBtn = document.getElementById("editProfileBtn");
+        const editForm = document.getElementById("editProfileForm");
+        const profileDetails = document.getElementById("profileDetails");
+        const cancelBtn = document.getElementById("cancelEdit");
+
+        // Prefill form fields with existing data
+        document.getElementById("editUsername").value = document.getElementById("displayUsername").innerText;
+        document.getElementById("editEmail").value = document.getElementById("displayEmail").innerText;
+
+        // Show edit form and hide profile details when clicking "Edit"
+        editBtn.addEventListener("click", function () {
+            profileDetails.style.display = "none";
+            editForm.style.display = "block";
+        });
+
+        // Hide edit form and show profile details when clicking "Cancel"
+        cancelBtn.addEventListener("click", function () {
+            editForm.style.display = "none";
+            profileDetails.style.display = "block";
+        });
+    });
+
+    // Function to show the selected section and hide others
+    function showSection(sectionId) {
+        // Hide all sections
+        const sections = document.querySelectorAll('.section');
+        sections.forEach(section => {
+            section.style.display = 'none';
+        });
+
+        // Show the selected section
+        const selectedSection = document.getElementById(sectionId);
+        if (selectedSection) {
+            selectedSection.style.display = 'block';
+        }
+
+        // Update active class on sidebar items
+        const menuItems = document.querySelectorAll('.nav-links li');
+        menuItems.forEach(item => {
+            item.classList.remove('active');
+        });
+
+        const activeMenuItem = document.querySelector(`.nav-links li[onclick="showSection('${sectionId}')"]`);
+        if (activeMenuItem) {
+            activeMenuItem.classList.add('active');
+        }
+    }
+
+    // Initially, show the 'home' section by default
+    showSection('home');
+</script>
+
+    <!-- Modal for Adding Product -->
+    <div id="addModal" class="modal">
+        <h2>Add Product</h2>
+        <input type="text" id="productName" placeholder="Product Name">
+        <input type="number" id="productPrice" placeholder="Price">
+        <input type="number" id="productQuantity" placeholder="Quantity">
+        <input type="file" id="productImage" placeholder="Image">
+        <button onclick="addProduct()">Add</button>
+        <button onclick="closeModal()">Cancel</button>
+    </div>
+
+    <!-- Modal for Editing Product -->
+    <div id="editModal" class="modal">
+        <h2>Edit Product</h2>
+        <input type="hidden" id="editProductId">
+        <input type="text" id="editProductName" placeholder="Product Name">
+        <input type="number" id="editProductPrice" placeholder="Price">
+        <input type="number" id="editProductQuantity" placeholder="Quantity">
+        <input type="file" id="editProductImage"> <!-- Input for image -->
+        <button onclick="updateProduct()">Update</button>
+        <button onclick="closeEditModal()">Cancel</button>
+    </div>
+    
+
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+    fetchProducts();
+});
+
+// Fetch products from the server
+function fetchProducts() {
+    fetch("/get-product")
+        .then(response => response.json())
+        .then(data => {
+            const container = document.getElementById("product-container");
+            container.innerHTML = ""; // Clear the container before adding new products
+
+            data.forEach(product => {
+                const card = document.createElement("div");
+                card.classList.add("product-card");
+                card.innerHTML = `
+                    <h2>${product.product_name}</h2>
+                    <p>Price: ₹${product.price}</p>
+                    <p>Quantity: ${product.quantity}</p>
+                    <p>Farmer: ${product.farmer_name}</p>  <!-- Display Farmer's Name -->
+                    <button class="edit-btn" onclick="openEditModal(${product.id}, '${product.product_name}', ${product.price}, ${product.quantity})">Edit</button>
+                    <button class="delete-btn" onclick="deleteProduct(${product.id})">Delete</button>
+                `;
+                container.appendChild(card);
+            });
+
+            // Add button to add new product
+            const addCard = document.createElement("div");
+            addCard.classList.add("product-card", "add-product-card");
+            addCard.innerHTML = "+";
+            addCard.onclick = openModal;
+            container.appendChild(addCard);
+        })
+        .catch(error => console.error("Error fetching products:", error));
+}
+
+        // Open Add Product Modal
+        function openModal() {
+            document.getElementById("addModal").style.display = "block";
+        }
+
+        // Close Add Product Modal
+        function closeModal() {
+            document.getElementById("addModal").style.display = "none";
+        }
+
+        // Add Product functionality
+      function addProduct() {
+    const formData = new FormData();
+    formData.append("product_name", document.getElementById("productName").value);
+    formData.append("price", document.getElementById("productPrice").value);
+    formData.append("quantity", document.getElementById("productQuantity").value);
+    formData.append("image", document.getElementById("productImage").files[0]); // Send image file
+
+    fetch("/add-product", {
+        method: "POST",
+        body: formData, // Use FormData instead of JSON
+    })
+    .then(response => response.text())
+    .then(() => {
+        closeModal();
+        fetchProducts(); // Refresh product list
+    })
+    .catch(error => console.error("Error adding product:", error));
+}
+
+        // Open Edit Product Modal
+        function openEditModal(id, name, price, quantity) {
+            document.getElementById("editProductId").value = id;
+            document.getElementById("editProductName").value = name;
+            document.getElementById("editProductPrice").value = price;
+            document.getElementById("editProductQuantity").value = quantity;
+            document.getElementById("editModal").style.display = "block";
+        }
+
+        // Close Edit Product Modal
+        function closeEditModal() {
+            document.getElementById("editModal").style.display = "none";
+        }
+
+        // Update Product functionality
+        function updateProduct() {
+    const id = document.getElementById("editProductId").value;
+    const name = document.getElementById("editProductName").value;
+    const price = document.getElementById("editProductPrice").value;
+    const quantity = document.getElementById("editProductQuantity").value;
+    const image = document.getElementById("editProductImage").files[0];
+
+    // Validate inputs
+    if (!name || !price || !quantity) {
+        alert("All fields are required!");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("product_name", name);
+    formData.append("price", price);
+    formData.append("quantity", quantity);
+
+    // Append image if selected
+    if (image) {
+        formData.append("image", image);
+    }
+
+    // Send PUT request to update the product
+    fetch(`/update-product/${id}`, {
+        method: "PUT",
+        body: formData,
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log(data); // Log the response from the backend
+        closeEditModal();
+        fetchProducts(); // Reload products after update
+    })
+    .catch(error => {
+        console.error("Error updating product:", error);
+        alert("Error updating product. Please try again.");
+    });
+}
+
+
+        // Delete Product functionality
+        function deleteProduct(id) {
+            fetch(`/delete-product/${id}`, {
+                method: "DELETE",
+            })
+            .then(response => {
+                if (response.ok) {
+                    fetchProducts(); // Refresh the product list after deletion
+                } else {
+                    console.error('Failed to delete product');
+                }
+            })
+            .catch(error => console.error("Error deleting product:", error));
+        }
+
+        // Show the appropriate section
+        function showSection(section) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(sec => sec.style.display = 'none');
+
+            // Show the selected section
+            const activeSection = document.getElementById(section);
+            activeSection.style.display = 'block';
+
+            // Update active class for sidebar items
+            const navItems = document.querySelectorAll('.nav-links li');
+            navItems.forEach(item => item.classList.remove('active'));
+            document.querySelector(`[onclick="showSection('${section}')"]`).classList.add('active');
+        }
+        
+    </script>
+</body>
+</html>

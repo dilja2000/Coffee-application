@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+       
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: black;
+            padding: 15px 20px;
+            color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .navbar ul li {
+            margin: 0 15px;
+        }
+
+        .navbar ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .navbar ul li a:hover {
+            color: #f1f1f1;
+        }
+
+        .menu-icon {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+       
+        section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+     
+        .home {
+            background: url('https://source.unsplash.com/1600x900/?farm,organic') center/cover no-repeat;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .home h1 {
+            font-size: 48px;
+        }
+
+       
+        .about {
+            background: #fff;
+            
+            padding: 60px 20px;
+        }
+
+        .about h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: auto;
+            line-height: 1.6;
+        }
+
+       
+        /* Contact Section */
+        .contact {
+            background: #f8f9fa;
+            padding: 60px 20px;
+        }
+
+        .contact h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .contact-form {
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .contact-form input, 
+        .contact-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .contact-form button {
+            background: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            background: black;
+            color: white;
+            padding: 15px;
+            margin-top: 30px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar ul {
+                display: none;
+                flex-direction: column;
+                background: #007bff;
+                position: absolute;
+                top: 60px;
+                right: 0;
+                width: 200px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+                text-align: center;
+            }
+
+            .navbar ul.active {
+                display: flex;
+            }
+
+            .menu-icon {
+                display: block;
+            }
+        }
+
+
+
+
+
+        .profile-form-container {
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.profile-form-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: #333;
+}
+
+.profile-form-container label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+.profile-form-container input,
+.profile-form-container select,
+.profile-form-container textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: 0.3s ease-in-out;
+}
+
+.profile-form-container input:focus,
+.profile-form-container select:focus,
+.profile-form-container textarea:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+.profile-form-container button {
+    width: 100%;
+    padding: 10px;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+
+.profile-form-container button:hover {
+    background: #0056b3;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .profile-form-container {
+        max-width: 90%;
+    }
+}
+
+#profile {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+    }
+
+    .profile-card {
+        background: #fff;
+        width: 350px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        text-align: center;
+        padding: 20px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .profile-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .profile-image {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 15px;
+        border: 3px solid #007bff;
+    }
+
+    .profile-content h2 {
+        font-size: 22px;
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    .profile-content p {
+        font-size: 16px;
+        color: #555;
+        margin-bottom: 8px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .profile-card {
+            width: 90%;
+        }
+    }
+
+      /* Profile Section */
+      .profile-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        padding: 50px 20px;
+    }
+
+    .profile-card {
+        background: #fff;
+        width: 100%;
+        max-width: 400px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        text-align: center;
+        padding: 20px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .profile-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .profile-image {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 15px;
+        border: 3px solid #007bff;
+    }
+
+    .profile-content p {
+        font-size: 16px;
+        color: #555;
+        margin-bottom: 8px;
+    }
+
+    .edit-btn {
+        background: black;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .edit-btn:hover {
+        background: #0056b3;
+    }
+
+    /* Edit Form */
+    .edit-form {
+        display: none;
+        margin-top: 15px;
+        text-align: left;
+    }
+
+    .edit-form form {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .edit-form label {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: #555;
+    }
+
+    .edit-form input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 14px;
+        transition: 0.3s ease-in-out;
+    }
+
+    .edit-form input:focus {
+        border-color: #007bff;
+        outline: none;
+    }
+
+    .edit-form button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        background: black;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .edit-form button:hover {
+        background: #0056b3;
+    }
+
+    .cancel-btn {
+        background: #dc3545 !important;
+    }
+
+    .cancel-btn:hover {
+        background: #c82333 !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 500px) {
+        .profile-card {
+            width: 90%;
+        }
+    }
+
+
+
+
+
+
+        
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">My Website</div>
+        <ul id="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#profile">Profile</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+         
+
+        </ul>
+        <div class="menu-icon" onclick="toggleMenu()">☰</div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="home">
+        <h1>Welcome to Our Coffee Club</h1>
+    </section>
+
+   
+    
+    <!-- profile -->
+    
+   
+      
+    <section id="profile">
+        <div class="profile-container">
+            <div class="profile-card">
+                <h1>MY PROFILE</h1>
+                <div class="profile-content" id="profileDetails">
+                    <% if (image) { %>
+                        <img src="/uploads/<%= image %>" width="100">
+                    <% } else { %>
+                        No Image
+                    <% } %>
+                    <p><strong>Username:</strong> <span id="displayUsername"><%= username %></span></p>
+                    <p><strong>Email:</strong> <span id="displayEmail"><%= email %></span></p>
+    
+                    <button class="edit-btn" id="editProfileBtn">Edit</button>
+                </div>
+    
+                <!-- Hidden Edit Form -->
+                <div class="edit-form" id="editProfileForm">
+                    <form action="/edituser" method="POST" enctype="multipart/form-data">
+                        <label for="editUsername">User Name</label>
+                        <input type="text" id="editUsername" name="username" required>
+    
+                        <label for="editEmail">Email</label>
+                        <input type="email" id="editEmail" name="email" required>
+    
+                        <label for="editPassword">Password</label>
+                        <input type="password" id="editPassword" name="password" required>
+    
+                        <label for="editImage">Profile Image</label>
+                        <input type="file" id="editImage" name="image" accept="image/*">
+    
+                        <button type="submit">Save Changes</button>
+                        <button type="button" class="cancel-btn" id="cancelEdit">Cancel</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const editBtn = document.getElementById("editProfileBtn");
+            const editForm = document.getElementById("editProfileForm");
+            const profileDetails = document.getElementById("profileDetails");
+            const cancelBtn = document.getElementById("cancelEdit");
+    
+            // Prefill form fields with existing data
+            document.getElementById("editUsername").value = document.getElementById("displayUsername").innerText;
+            document.getElementById("editEmail").value = document.getElementById("displayEmail").innerText;
+    
+            // Show edit form and hide profile details when clicking "Edit"
+            editBtn.addEventListener("click", function () {
+                profileDetails.style.display = "none";
+                editForm.style.display = "block";
+            });
+    
+            // Hide edit form and show profile details when clicking "Cancel"
+            cancelBtn.addEventListener("click", function () {
+                editForm.style.display = "none";
+                profileDetails.style.display = "block";
+            });
+        });
+    </script>
+    
+
+
+
+
+
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2>About Us</h2>
+        <p>Welcome to our Coffee Club ,a cozy space where every cup is brewed with passion and precision.
+
+            At Our Coffee Club, we believe that great coffee is more than just a drink , it's an experience. Nestled in the heart of Ernakulam, we strive to create an inviting atmosphere where friends, family, and fellow coffee lovers can gather, relax, and savor the finest coffees from around the world.
+            
+            Our carefully selected beans are sourced from sustainable farms, ensuring the highest quality with every brew. Whether you're enjoying a classic espresso, a creamy cappuccino, or a freshly brewed pour-over, you can taste the difference in every sip.
+            
+            We take pride in our friendly baristas, who are dedicated to making your visit special. Whether you're here for a morning pick-me-up, a relaxing afternoon break, or catching up with loved ones, we're here to provide you with the perfect cup of coffee, made just for you.
+            
+            We also offer a variety of delicious pastries, light bites, and vegan options, all made with the finest ingredients to complement your coffee experience.
+            
+            At our Coffee Club, coffee is just the beginning , it's a community. We're passionate about building relationships with our customers and creating a place where everyone feels at home. So come on in, take a seat, and let us serve you the best cup of coffee in town.
+            
+            </p>
+    </section>
+
+    <!-- Menu Section -->
+  
+    <!-- <section id="menu">
+        <h2 class="title">Our Menu</h2>
+        <div class="menu-container">
+            <% menuItems.forEach(item => { %>
+                <div class="menu-card">
+                    <img src="/uploads/<%= item.image %>" alt="<%= item.product_name %>" style="width:100px;height:100px;">
+                    <h3 style="color: #000;"><%= item.product_name %></h3>
+                    <p>Price: ₹<%= item.price %></p>
+                    <p>Quantity: <%= item.quantity %></p>
+                    <p>Farmer: <strong><%= item.farmer_name %></strong></p>
+                    <button class="book-btn" style="background-color: black; color: #ccc;" data-product='<%= JSON.stringify(item) %>'>Book Now</button>
+                </div>
+            <% }); %>
+        </div>
+    </section> -->
+   
+    <section id="menu">
+        <h2 class="title">Our Menu</h2>
+    
+        <!-- Search Box -->
+        <input type="text" id="searchBox" placeholder="Search for products..." 
+               style="width: 100%; max-width: 400px; padding: 10px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 5px; display: block; margin-left: auto; margin-right: auto;">
+    
+        <div class="menu-container">
+            <% menuItems.forEach(item => { %>
+                <div class="menu-card">
+                    <img src="/uploads/<%= item.image %>" alt="<%= item.product_name %>" class="menu-img">
+                    <h3 class="menu-title"><%= item.product_name %></h3>
+                    <p class="menu-text">Price: ₹<%= item.price %></p>
+                    <p class="menu-text">Quantity: <%= item.quantity %></p>
+                    <p class="menu-text">Farmer: <strong><%= item.farmer_name %></strong></p>
+                    <button class="book-btn" data-product='<%= JSON.stringify(item) %>'>Book Now</button>
+                </div>
+            <% }); %>
+        </div>
+    </section>
+    
+    <script>
+        document.getElementById("searchBox").addEventListener("input", function() {
+            let filter = this.value.toLowerCase();
+            let menuCards = document.querySelectorAll(".menu-card");
+    
+            menuCards.forEach(card => {
+                let productName = card.querySelector(".menu-title").textContent.toLowerCase();
+                if (productName.includes(filter)) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+    </script>
+    
+    <style>
+        /* Ensure uniform grid layout */
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+    
+        /* Uniform card styling */
+        .menu-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+    
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+    
+        /* Consistent image size */
+        .menu-img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+    
+        /* Text styling */
+        .menu-title {
+            font-size: 20px;
+            color: #000;
+            margin: 10px 0;
+        }
+    
+        .menu-text {
+            font-size: 16px;
+            color: #555;
+            margin: 5px 0;
+        }
+    
+        /* Uniform button styling */
+        .book-btn {
+            background-color: black;
+            color: #ccc;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%; /* Ensure the button width matches */
+            max-width: 200px;
+            text-align: center;
+            margin-top: 10px;
+        }
+    
+        .book-btn:hover {
+            background-color: #333;
+            color: white;
+        }
+    </style>
+    
+    
+  
+    
+    
+    <!-- Order Form Modal -->
+    <div id="orderFormModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Order Details</h2>
+            <form id="orderForm">
+                <label for="product_name">Product:</label>
+                <input type="text" id="product_name" name="product_name" readonly>
+                
+                <label for="quantity">Quantity:</label>
+                <input type="number" id="quantity" name="quantity" min="1" required>
+                
+                <label for="customer_name">Your Name:</label>
+                <input type="text" id="customer_name" name="customer_name" required>
+    
+                <label for="Phone_number">Phone Number:</label>
+                <input type="text" id="Phone_number" name="Phone_number" required>
+                
+                <label for="address">Address:</label>
+                <textarea id="address" name="address" required></textarea>
+                <!-- <label for="payment">Payment:</label>
+                <textarea id="payment" name="payment" required></textarea> -->
+
+                <label for="payment">Payment Method:</label>
+                <select id="payment" name="payment" required>
+                    <option value="COD">Cash on Delivery (COD)</option>
+                    <option value="Online">Online Payment</option>
+                </select>
+
+
+                
+                <button type="submit" style="background-color: #000; color: #ccc;">Confirm Order</button>
+                <button type="button" id="cancelOrder" class="cancel-btn">Cancel</button>
+            </form>
+        </div>
+    </div>
+    
+    <style>
+  .modal {
+    display: none; /* Initially hidden */
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+    .modal-content {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        width: 90%;
+        max-width: 400px;
+    }
+    .close {
+        float: right;
+        font-size: 20px;
+        cursor: pointer;
+    }
+    input, textarea, button {
+        width: 100%;
+        margin: 10px 0;
+        padding: 8px;
+    }
+    .cancel-btn {
+        background-color: red;
+        color: white;
+    }
+    </style>
+    
+    <script>
+   
+   document.addEventListener("DOMContentLoaded", () => {
+    const modal = document.getElementById("orderFormModal");
+    const closeModal = document.querySelector(".close");
+    const cancelBtn = document.getElementById("cancelOrder");
+    const form = document.getElementById("orderForm");
+    const productNameInput = document.getElementById("product_name");
+    const bookButtons = document.querySelectorAll(".book-btn");
+
+    // Ensure modal is initially hidden (in case JS doesn't reset it)
+    modal.style.display = "none";
+
+    // Add click listener to each "Book Now" button
+    bookButtons.forEach(button => {
+        button.addEventListener("click", (e) => {
+            const product = JSON.parse(e.target.getAttribute("data-product"));
+            productNameInput.value = product.product_name;  // Set the product name in the input
+            modal.style.display = "flex";  // Show the modal
+        });
+    });
+
+    // Close the modal when the close button is clicked
+    closeModal.addEventListener("click", () => {
+        modal.style.display = "none";  // Hide the modal
+        form.reset();  // Reset the form
+    });
+
+    // Cancel the order and close the modal
+    cancelBtn.addEventListener("click", () => {
+        modal.style.display = "none";  // Hide the modal
+        form.reset();  // Reset the form
+    });
+
+    // Close the modal if the user clicks outside of the modal content
+    window.addEventListener("click", (e) => {
+        if (e.target === modal) {
+            modal.style.display = "none";  // Hide the modal
+            form.reset();  // Reset the form
+        }
+    });
+
+    // Handle order form submission
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();  // Prevent default form submission
+
+        const orderData = {
+            product_name: document.getElementById("product_name").value,
+            quantity: document.getElementById("quantity").value,
+            customer_name: document.getElementById("customer_name").value,
+            Phone_number: document.getElementById("Phone_number").value,
+            address: document.getElementById("address").value,
+            payment:document.getElementById("payment").value
+        };
+
+        try {
+            const response = await fetch("/api/orders", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(orderData),
+            });
+
+            const result = await response.json();
+            if (response.ok) {
+                alert(result.message);
+                modal.style.display = "none";  // Hide the modal
+                form.reset();  // Reset the form
+            } else {
+                alert("Error: " + result.message);
+            }
+        } catch (error) {
+            console.error("Error submitting order:", error);
+            alert("Failed to place order.");
+        }
+    });
+});
+
+    </script>
+
+    
+    
+
+    <section id="reviews" class="contact">
+        <h2>Reviews</h2>
+        <form class="contact-form" id="reviewForm" onsubmit="submitReview(event)">
+            <textarea id="reviewMessage" placeholder="Write your review..." rows="4" required></textarea>
+            <button type="submit" style="background-color: #000; color: #ccc;">Submit Review</button>
+        </form>
+    </section>
+    
+    <script>
+        function submitReview(event) {
+            event.preventDefault();
+            const reviewMessage = document.getElementById("reviewMessage").value;
+    
+            fetch("/review", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ review: reviewMessage })
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert(data.message);
+                document.getElementById("reviewMessage").value = ""; // Clear the textarea
+            })
+            .catch(error => console.error("Error:", error));
+        }
+    </script>
+    
+
+    <!-- Footer -->
+    <div class="footer">
+        &copy; 2025 My Website | All Rights Reserved
+    </div>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("nav-links").classList.toggle("active");
+        }
+        document.addEventListener("DOMContentLoaded", function () {
+            const userId = 1; // Replace with dynamic user ID (from session or localStorage)
+    
+            fetch(`/userprofile/${userId}`)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("username").innerText = data.username;
+                    document.getElementById("email").innerText = data.email;
+                })
+                .catch(error => console.error("Error fetching profile:", error));
+        });
+
+    //     async function submitReview(event) {
+    //     event.preventDefault(); 
+
+    //     const name = document.getElementById('name').value;
+    //     const email = document.getElementById('email').value;
+    //     const reviewMessage = document.getElementById('reviewMessage').value;
+
+    //     const data = {
+    //         name: name,
+    //         email: email,
+    //         review: reviewMessage
+    //     };
+
+    //     try {
+    //         const response = await fetch('/review', {
+    //             method: 'POST',
+    //             headers: {
+    //                 'Content-Type': 'application/json'
+    //             },
+    //             body: JSON.stringify(data)  
+    //         });
+
+    //         const result = await response.text(); 
+    //         alert(result); 
+
+    //         document.getElementById('reviewForm').reset();
+
+    //     } catch (error) {
+    //         console.error('Error:', error);
+    //         alert('Something went wrong. Please try again.');
+    //     }
+    // }
+
+
+
+
+
+
+    </script>
+
+</body>
+</html>
